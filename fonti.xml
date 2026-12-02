@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sources>
+    <!--
+    Attributes read by scripts/fetch_feeds.py:
+      feed     = RSS/Atom feed URL (the source used by the script)
+      sitemap  = XML sitemap URL, when the source has no feed
+      match    = sitemap only: keep URLs that contain this text
+    Sources with neither feed nor sitemap are ignored by the script
+    (listed in candidates.json under "no_feed").
+    -->
+
+    <topic name="SEO" priority="high">
+        <source name="Search Engine Journal" url="https://www.searchenginejournal.com/category/seo/" feed="https://www.searchenginejournal.com/category/seo/feed/"/>
+        <source name="Search Engine Roundtable" url="https://www.seroundtable.com" feed="https://www.seroundtable.com/index.xml"/>
+        <!-- Search Engine Land: the feed returns 403 to non-browser clients -->
+        <source name="Search Engine Land" url="https://searchengineland.com"/>
+        <source name="Google Search Central" url="https://developers.google.com/search/blog" feed="https://developers.google.com/search/blog/feed.xml"/>
+        <source name="Google Search Status Dashboard" url="https://status.search.google.com/en/feed.atom" feed="https://status.search.google.com/en/feed.atom"/>
+        <source name="GSQi - Glenn Gabe" url="https://www.gsqi.com/marketing-blog/" feed="https://www.gsqi.com/marketing-blog/feed/"/>
+        <source name="Screaming Frog" url="https://www.screamingfrog.co.uk/blog/" feed="https://www.screamingfrog.co.uk/blog/feed/"/>
+        <!-- Ahrefs: the Italian blog stopped in 2024; the feed points to the English blog -->
+        <source name="Ahrefs" url="https://ahrefs.com/it/blog/" feed="https://ahrefs.com/blog/feed/"/>
+        <source name="Shopify Changelog" url="https://changelog.shopify.com" feed="https://changelog.shopify.com/feed.xml"/>
+    </topic>
+
+    <topic name="AI" priority="high">
+        <source name="Search Engine Journal" url="https://www.searchenginejournal.com/category/digital/generative-ai/" feed="https://www.searchenginejournal.com/category/digital/generative-ai/feed/"/>
+        <!-- claude.com: sitemap without dates; the script reports URLs that are new since the previous run -->
+        <source name="Anthropic" url="https://claude.com/resources/articles" sitemap="https://claude.com/sitemap.xml" match="claude.com/resources/articles/"/>
+        <!-- anthropic.com: sitemap with lastmod (modification date, not publication date) -->
+        <source name="Anthropic News" url="https://www.anthropic.com/news" sitemap="https://www.anthropic.com/sitemap.xml" match="anthropic.com/news/"/>
+        <source name="iPullRank" url="https://ipullrank.com/blog" feed="https://ipullrank.com/feed"/>
+        <source name="DEJAN" url="https://dejan.ai/blog/" feed="https://dejan.ai/feed/"/>
+        <source name="Seer Interactive" url="https://www.seerinteractive.com/insights" feed="https://www.seerinteractive.com/insights/rss.xml"/>
+        <source name="Growth Memo" url="https://www.growth-memo.com" feed="https://www.growth-memo.com/feed"/>
+        <source name="SparkToro" url="https://sparktoro.com/blog/" feed="https://sparktoro.com/blog/feed/"/>
+        <source name="Marie Haynes" url="https://www.mariehaynes.com/blog/" feed="https://www.mariehaynes.com/feed/"/>
+        <!-- Learning AI Search: evergreen site with no dates and no feed -->
+        <source name="Learning AI Search" url="https://learningaisearch.com"/>
+        <source name="Google The Keyword - Search" url="https://blog.google/products/search/" feed="https://blog.google/products/search/rss/"/>
+        <source name="OpenAI News" url="https://openai.com/news/" feed="https://openai.com/news/rss.xml"/>
+        <!-- Perplexity: no feed; the page returns 403 to non-browser clients -->
+        <source name="Perplexity Blog" url="https://www.perplexity.ai/hub"/>
+        <source name="Simon Willison" url="https://simonwillison.net" feed="https://simonwillison.net/atom/everything/"/>
+    </topic>
+
+    <!-- Events: no feeds; sites to check by hand when needed -->
+    <topic name="Events" priority="medium">
+        <source name="BrightonSEO" url="https://www.brightonseo.com"/>
+        <source name="SMX" url="https://smx.events"/>
+        <source name="SEO Week" url="https://seoweek.org"/>
+        <source name="Tech SEO Connect" url="https://techseoconnect.com"/>
+        <source name="MozCon" url="https://moz.com/mozcon"/>
+        <source name="SMXL Milan" url="https://www.smxl.it"/>
+        <source name="Web Marketing Festival" url="https://www.webmarketingfestival.it"/>
+        <source name="Google I/O" url="https://io.google"/>
+        <source name="OpenAI DevDay" url="https://openai.com/devday/"/>
+        <source name="AI Engineer" url="https://www.ai.engineer"/>
+    </topic>
+
+    <topic name="Linux" priority="medium">
+        <source name="LWN" url="https://lwn.net" feed="https://lwn.net/headlines/rss"/>
+        <source name="Linux Journal" url="https://www.linuxjournal.com" feed="https://www.linuxjournal.com/node/feed"/>
+
+        <topic name="Ubuntu">
+            <source name="Ubuntu Blog" url="https://ubuntu.com/blog" feed="https://ubuntu.com/blog/feed"/>
+        </topic>
+
+        <topic name="Fedora">
+            <source name="Fedora Magazine" url="https://fedoramagazine.org" feed="https://fedoramagazine.org/feed/"/>
+        </topic>
+
+        <topic name="Bash" priority="low">
+            <!-- GNU Bash: no feed -->
+            <source name="GNU Bash" url="https://www.gnu.org/software/bash/"/>
+            <source name="nixCraft" url="https://www.cyberciti.biz" feed="https://www.cyberciti.biz/feed/"/>
+        </topic>
+
+        <source name="Linux Handbook" url="https://linuxhandbook.com" feed="https://linuxhandbook.com/rss/"/>
+    </topic>
+
+    <topic name="Python" priority="medium">
+        <source name="Python Insider" url="https://blog.python.org" feed="https://blog.python.org/feeds/posts/default"/>
+        <source name="Real Python" url="https://realpython.com" feed="https://realpython.com/atom.xml"/>
+        <source name="PyCoder's Weekly" url="https://pycoders.com" feed="https://pycoders.com/feed/rss"/>
+    </topic>
+
+    <topic name="Shopify Dev" priority="high">
+        <source name="Shopify Developer Changelog" url="https://shopify.dev/changelog" feed="https://shopify.dev/changelog/feed.xml"/>
+    </topic>
+
+    <topic name="Structured Data" priority="medium">
+        <!-- GitHub releases feed for schema.org -->
+        <source name="Schema.org Releases" url="https://schema.org/docs/releases.html" feed="https://github.com/schemaorg/schemaorg/releases.atom"/>
+    </topic>
+
+    <topic name="Cloudflare" priority="medium">
+        <source name="Cloudflare Blog" url="https://blog.cloudflare.com" feed="https://blog.cloudflare.com/rss/"/>
+    </topic>
+
+    <topic name="PostgreSQL" priority="low">
+        <source name="PostgreSQL News" url="https://www.postgresql.org/about/newsarchive/" feed="https://www.postgresql.org/news.rss"/>
+        <source name="Planet PostgreSQL" url="https://planet.postgresql.org" feed="https://planet.postgresql.org/rss20.xml"/>
+    </topic>
+
+</sources>
